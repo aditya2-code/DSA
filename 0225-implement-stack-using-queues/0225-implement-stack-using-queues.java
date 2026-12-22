@@ -13,7 +13,8 @@ class MyStack {
             while(!q2.isEmpty()){
                 q1.add(q2.remove());
             }
-        }else{
+        }
+        else{
             q2.add(x);
             while(!q1.isEmpty()){
                 q2.add(q1.remove());
@@ -25,21 +26,21 @@ class MyStack {
         if(empty()){
             return -1;
         }
-        if(!q1.isEmpty()){
-            return q1.remove();
-        }else{
+        else if(q1.isEmpty()){
             return q2.remove();
+        }else{
+            return q1.remove();
         }
-
     }
     
     public int top() {
-        if(!q1.isEmpty()){
-            return q1.peek();
-        }else if(!q2.isEmpty()){
+        if(empty()){
+            return -1;
+        }
+        else if(q1.isEmpty()){
             return q2.peek();
         }else{
-            return -1;
+            return q1.peek();
         }
     }
     
