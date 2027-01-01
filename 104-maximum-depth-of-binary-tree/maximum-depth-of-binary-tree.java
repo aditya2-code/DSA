@@ -18,6 +18,8 @@ class Solution {
         if(root == null){
             return 0;
         }
-        return Math.max(maxDepth(root.left),maxDepth(root.right))+1;
+        int LeftHeight = maxDepth(root.left);
+        int rightHeight = maxDepth(root.right);
+        return (Math.max(LeftHeight,rightHeight)+1);
     }
 }
